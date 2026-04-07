@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel de Turmas</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.accordion {
+    max-width: 600px;
+    margin: auto;
+}
+
+.item {
+    background: #fff;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.header {
+    padding: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #e9ecef;
+    transition: 0.3s;
+}
+
+.header:hover {
+    background: #dde1e6;
+}
+
+.icon {
+    transition: transform 0.3s;
+}
+
+.content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    padding: 0 15px;
+}
+
+.content a {
+    display: block;
+    padding: 10px 0;
+    text-decoration: none;
+    color: #007bff;
+}
+
+.content a:hover {
+    text-decoration: underline;
+}
+
+.item.active .content {
+    max-height: 200px;
+    padding: 10px 15px;
+}
+
+.item.active .icon {
+    transform: rotate(180deg);
+}
+</style>
+</head>
+
+<body>
+
+<h1>Painel de Turmas</h1>
+
+<div class="accordion">
+
+    <div class="item">
+        <div class="header">
+            Gestão Industrial 3 - Manhã
+            <span class="icon">▼</span>
+        </div>
+        <div class="content">
+            <a href="#">📊 Planilha de Presença</a>
+            <a href="#">📝 Notas</a>
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="header">
+            Gestão Industrial 4 - Tarde
+            <span class="icon">▼</span>
+        </div>
+        <div class="content">
+            <a href="#">📊 Planilha de Presença</a>
+            <a href="#">📝 Notas</a>
+        </div>
+    </div>
+
+    <div class="item">
+        <div class="header">
+            Gestão Industrial 5 - Tarde
+            <span class="icon">▼</span>
+        </div>
+        <div class="content">
+            <a href="#">📊 Planilha de Presença</a>
+            <a href="#">📝 Notas</a>
+        </div>
+    </div>
+
+</div>
+
+<script>
+const items = document.querySelectorAll(".item");
+
+items.forEach(item => {
+    item.querySelector(".header").addEventListener("click", () => {
+
+        // Fecha os outros
+        items.forEach(i => {
+            if (i !== item) i.classList.remove("active");
+        });
+
+        // Abre/fecha o atual
+        item.classList.toggle("active");
+    });
+});
+</script>
+
+</body>
+</html>
